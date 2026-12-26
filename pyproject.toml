@@ -1,0 +1,9 @@
+[tool.pytest.ini_options]
+# Tests currently include manual scripts with local-data and machine-specific assumptions.
+# This configuration only defines pytest's default discovery behavior.
+python_files = ["test_*.py"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
