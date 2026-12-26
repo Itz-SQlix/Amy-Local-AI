@@ -12,23 +12,43 @@ Amy is a privacy-first, locally running AI assistant built around a local langua
 
 ## Architecture
 
-The application is organized around a chat interface and agent core, with separate modules for memory, retrieval, web context, task handling, and tool registration. The `rag/` package contains document ingestion, indexing, and search components.
+The application is organized around a chat interface and agent core, with separate modules for memory, retrieval, web context, task handling, and tool registration. See the project guides for design notes and implementation status.
 
 ## Requirements
 
-- Python 3.10+ (the original development environment used Python 3.14)
-- [Ollama](https://ollama.com/)
-- A local model matching the included `Modelfile` (currently `phi3:mini`)
+- Python 3.10 or newer (the original development environment used Python 3.14).
+- [Ollama](https://ollama.com/).
+- A local model matching the included `Modelfile` (currently `phi3:mini`).
 
-Install dependencies:
+## Installation
 
-```bash
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
-pip install -r requirments.txt
+Create and activate a virtual environment.
+
+**Windows (PowerShell):**
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-Prepare the model and start the application (adjust commands to your local Ollama setup):
+**Linux / macOS:**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+The optional development dependencies (including pytest) can be installed with:
+
+```bash
+python -m pip install -r requirements-dev.txt
+```
+
+## Run Amy
 
 ```bash
 ollama pull phi3:mini
@@ -36,17 +56,25 @@ ollama create amy -f Modelfile
 python chat.py
 ```
 
-The repository also includes `chat_fast.py`, `ui.py`, and `run_amy.sh`; consult the project guides for their intended workflows.
+Adjust the Ollama model and server settings using the environment variables documented in the source. The repository also includes `chat_fast.py`, `ui.py`, and `run_amy.sh`; consult the project guides for their intended workflows.
 
 ## Tests
 
-Run the test suite with:
+Install development dependencies, then run:
 
 ```bash
 python -m pytest
 ```
 
-Some tests may require a configured local Ollama model or local data/index setup.
+**Test-suite caveat:** the current repository contains a mixture of pytest-style checks and standalone/manual test scripts. Some tests write local runtime files, expect pre-existing personal memory data, or assume a specific local machine path. They are not yet a clean, isolated CI suite; run them in a disposable development environment and review each script before executing it.
+
+## Optional system monitoring
+
+The CPU and process-list tools use `psutil`. Install it if you want those features:
+
+```bash
+python -m pip install psutil
+```
 
 ## Privacy and local data
 
@@ -54,7 +82,7 @@ Runtime files containing personal memory, task history, ledger entries, and cach
 
 ## Project documentation
 
-See the included Markdown and text guides for the RAG implementation, capability-boundary layer (CBL), architecture, and usage notes.
+See the included Markdown and text guides for the RAG design notes, capability-boundary layer (CBL), architecture, and usage notes.
 
 ## Status
 
