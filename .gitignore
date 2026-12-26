@@ -5,9 +5,23 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.tox/
+.nox/
+.coverage
+coverage.xml
+htmlcov/
 .venv/
 venv/
 env/
+
+# Build and package artifacts
+build/
+dist/
+*.egg-info/
+
+# Logs and caches
+*.log
+.cache/
 
 # Local runtime and private data
 long_memory.json
