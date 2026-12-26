@@ -1,43 +1,61 @@
 # Amy — Local AI Assistant
 
-A privacy-first local AI assistant featuring Ollama inference, persistent memory, retrieval-augmented generation (RAG), read-only web context, task handling, and a capability-boundary layer for safer tool use.
+Amy is a privacy-first, locally running AI assistant built around a local language model. The project combines conversational interaction with persistent memory, retrieval-augmented generation (RAG), web context retrieval, task handling, and a capability-boundary layer for safer tool use.
 
-## Setup
+## Project goals
 
-Requirements: Python 3.10+ and [Ollama](https://ollama.com/).
+- Keep inference and personal memory on the local machine.
+- Provide short- and long-term memory with explicit local persistence.
+- Retrieve relevant local knowledge through a RAG pipeline.
+- Support read-only web context retrieval.
+- Gate tool execution through intent, permission, and capability checks.
+
+## Architecture
+
+The application is organized around a chat interface and agent core, with separate modules for memory, retrieval, web context, task handling, and tool registration. The `rag/` package contains document ingestion, indexing, and search components.
+
+## Requirements
+
+- Python 3.10+ (the original development environment used Python 3.14)
+- [Ollama](https://ollama.com/)
+- A local model matching the included `Modelfile` (currently `phi3:mini`)
+
+Install dependencies:
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirments.txt
+```
+
+Prepare the model and start the application (adjust commands to your local Ollama setup):
+
+```bash
 ollama pull phi3:mini
 ollama create amy -f Modelfile
 python chat.py
 ```
 
-## Project layout
-
-- `chat.py`, `chat_fast.py`: assistant entry points
-- `memory.py`, `memory_layers.py`: memory management
-- `rag/`: document ingestion, indexing, and retrieval
-- `web_context.py`: read-only web context
-- `tools_registry.py`, `intents.py`: tool and intent handling
-- `ui.py`: user interface
+The repository also includes `chat_fast.py`, `ui.py`, and `run_amy.sh`; consult the project guides for their intended workflows.
 
 ## Tests
+
+Run the test suite with:
 
 ```bash
 python -m pytest
 ```
 
-Some tests may require a local Ollama model or locally initialized data.
+Some tests may require a configured local Ollama model or local data/index setup.
 
-## Privacy
+## Privacy and local data
 
-Personal runtime data, memory stores, task histories, ledgers, cached queries, credentials, model weights, and virtual environments should remain local and are excluded from version control.
+Runtime files containing personal memory, task history, ledger entries, and cached search queries are intentionally excluded from version control. Create your own local data files when running Amy. Do not commit secrets, personal data, local model weights, or virtual environments.
 
-See the included architecture, RAG, and Capability Boundary Layer guides for further details.
+## Project documentation
+
+See the included Markdown and text guides for the RAG implementation, capability-boundary layer (CBL), architecture, and usage notes.
 
 ## Status
 
-An evolving personal project; interfaces and setup may change.
+This is an active personal project. Interfaces and setup steps may change as the agent evolves.

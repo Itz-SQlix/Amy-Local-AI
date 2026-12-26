@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Local runtime and private data
+long_memory.json
+ledger.jsonl
+tasks.json
+web_cache.json
+memory.json
+*.sqlite3
+*.db
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Local indexes / model artifacts
+*.index
+*.faiss
+*.gguf
+*.safetensors
+models/
+indexes/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
